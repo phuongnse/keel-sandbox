@@ -5,16 +5,57 @@
     {
       "name": "test",
       "run": "python3 -m unittest discover -s . -p 'test_*.py'",
-      "timeout_minutes": 10
+      "unaffected_by": [
+        "*.md"
+      ]
+    },
+    {
+      "name": "part",
+      "run": "test -n \"$KEEL_BASE_SHA\" && echo \"$KEEL_SHARD\" | grep -x \"[12]/2\"",
+      "shards": 2,
+      "slow": true
     }
   ],
   "accept": {
-    "auto": true
+    "auto": true,
+    "after_workflows": [
+      "nightly.yml"
+    ]
   },
   "notify": [
     "phuongnse"
   ],
   "github_app": {
     "slug": "keel-engine"
+  },
+  "setup": [
+    "mkdir -p ~/.cache/keel-sandbox && cp tool.txt ~/.cache/keel-sandbox/"
+  ],
+  "cache": {
+    "paths": [
+      "~/.cache/keel-sandbox"
+    ],
+    "key_files": [
+      "tool.txt"
+    ]
+  },
+  "profiles": {
+    "small": {
+      "when": "Any change.",
+      "stages": {
+        "implement": {
+          "model": "haiku"
+        }
+      }
+    }
+  },
+  "default_profile": "small",
+  "autopilot": {
+    "enabled": true,
+    "scope": "milestone",
+    "max_parallel": 10,
+    "watch_workflows": [
+      "flaky.yml"
+    ]
   }
 }

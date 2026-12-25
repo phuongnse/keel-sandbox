@@ -17,4 +17,7 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
+      - uses: phuongnse/keel/cache@6aa4f24abf26a60263d54d3580f2e706d53f85dd
+        with: { save: true }
+      - run: mkdir -p ~/.cache/keel-sandbox && cp tool.txt ~/.cache/keel-sandbox/
       - run: python3 -m unittest discover -s . -p 'test_*.py'
