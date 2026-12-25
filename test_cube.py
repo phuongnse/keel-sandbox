@@ -1,8 +1,8 @@
 import unittest
 
-from cube import cube
+from cube import third_power
 
 
 class Tests(unittest.TestCase):
-    def test_cube(self):
-        self.assertEqual(cube(2), 8)
+    def test_third_power(self):
+        self.assertEqual(third_power(2), 8)
