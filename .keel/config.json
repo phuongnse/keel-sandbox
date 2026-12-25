@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "model": "claude-haiku-5-5",
+  "checks": [
+    {
+      "name": "test",
+      "run": "python3 -m unittest discover -s . -p 'test_*.py'",
+      "timeout_minutes": 10
+    }
+  ],
+  "accept": {
+    "auto": true
+  },
+  "notify": [
+    "phuongnse"
+  ],
+  "github_app": {
+    "slug": "keel-engine"
+  }
+}
