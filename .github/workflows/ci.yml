@@ -18,3 +18,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 -m unittest discover -s . -p 'test_*.py'
+
+  checks:
+    if: github.event_name == 'push'
+    uses: phuongnse/keel/.github/workflows/checks.yml@59c3bd653a341d31d9eb672aaf3468fe849fc142
+    with: { keel_repository: phuongnse/keel, keel_ref: 59c3bd653a341d31d9eb672aaf3468fe849fc142 }
