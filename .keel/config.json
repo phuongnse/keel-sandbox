@@ -1,20 +1,78 @@
 {
   "version": 1,
   "model": "claude-haiku-5-5",
+  "setup": [
+    "mkdir -p ~/.cache/keel-sandbox && cp tool.txt ~/.cache/keel-sandbox/"
+  ],
   "checks": [
     {
       "name": "test",
       "run": "python3 -m unittest discover -s . -p 'test_*.py'",
-      "timeout_minutes": 10
+      "unaffected_by": [
+        "*.md"
+      ]
+    },
+    {
+      "name": "part",
+      "run": "test -n \"$KEEL_BASE_SHA\" && echo \"$KEEL_SHARD\" | grep -x \"[12]/2\"",
+      "shards": 2,
+      "slow": true
+    },
+    {
+      "name": "system",
+      "run": "case \"$(uname -s)\" in Darwin | MINGW* | MSYS*) ;; *) exit 1 ;; esac",
+      "systems": [
+        "macos",
+        "windows"
+      ],
+      "slow": true
     }
   ],
-  "accept": {
-    "auto": true
+  "profiles": {
+    "small": {
+      "when": "Any change.",
+      "stages": {
+        "implement": {
+          "model": "haiku"
+        }
+      }
+    }
   },
-  "notify": [
-    "phuongnse"
-  ],
-  "github_app": {
-    "slug": "keel-engine"
+  "default_profile": "small",
+  "accept": {
+    "auto": true,
+    "gate": "github"
+  },
+  "autopilot": {
+    "enabled": true,
+    "max_parallel": 10
+  },
+  "hosts": {
+    "github": {
+      "app": "keel-engine",
+      "notify": [
+        "phuongnse"
+      ],
+      "after_workflows": [
+        "nightly.yml"
+      ],
+      "cache": {
+        "paths": [
+          "~/.cache/keel-sandbox"
+        ],
+        "key_files": [
+          "tool.txt"
+        ]
+      },
+      "autopilot_scope": "milestone",
+      "labels": {
+        "on-hold": {
+          "hold": true
+        }
+      },
+      "watch_workflows": [
+        "flaky.yml"
+      ]
+    }
   }
 }
