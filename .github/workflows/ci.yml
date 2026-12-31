@@ -21,5 +21,5 @@ jobs:
 
   checks:
     if: github.event_name == 'push'
-    uses: phuongnse/keel/.github/workflows/checks.yml@208533789be3381a1ec881d0bba7977a5ac89c38
-    with: { keel_repository: phuongnse/keel, keel_ref: 208533789be3381a1ec881d0bba7977a5ac89c38 }
+    uses: phuongnse/keel/.github/workflows/checks.yml@60e9a622e7b35b71569013c9c4cd1ce522d77880
+    with: { keel_repository: phuongnse/keel, keel_ref: 60e9a622e7b35b71569013c9c4cd1ce522d77880 }
