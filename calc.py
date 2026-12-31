@@ -2,4 +2,6 @@
 
 
 def add(a: int, b: int) -> int:
+    if not isinstance(a, int) or not isinstance(b, int):
+        raise TypeError("add() takes int arguments")
     return a + b
