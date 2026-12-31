@@ -56,14 +56,14 @@ jobs:
       item: ${{ steps.item.outputs.item }}
     steps:
       - id: item
-        uses: phuongnse/keel/item@60e9a622e7b35b71569013c9c4cd1ce522d77880
+        uses: phuongnse/keel/item@6dfd21681f6d371c94ec2bc12e9d3383f518d554
 
   keel:
     needs: item
     concurrency:
       group: keel-${{ (github.event_name == 'issues' || github.event_name == 'milestone') && 'sweep' || needs.item.outputs.item || 'sweep' }}
-    uses: phuongnse/keel/.github/workflows/pipeline.yml@60e9a622e7b35b71569013c9c4cd1ce522d77880
+    uses: phuongnse/keel/.github/workflows/pipeline.yml@6dfd21681f6d371c94ec2bc12e9d3383f518d554
     with:
       keel_repository: phuongnse/keel
-      keel_ref: 60e9a622e7b35b71569013c9c4cd1ce522d77880
+      keel_ref: 6dfd21681f6d371c94ec2bc12e9d3383f518d554
     secrets: inherit
