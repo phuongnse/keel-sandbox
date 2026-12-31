@@ -1,2 +1,3 @@
-# GitHub merges a change of this file only after this person approved it.
+# GitHub merges a change of these files only after this person approved it.
 /held.py @phuongnse
+/test_held.py @phuongnse
