@@ -1,2 +1,2 @@
 def greeting(name: str) -> str:
-    return f"Hello {name.title()}"
+    return f"Hello {name.title()}!"
