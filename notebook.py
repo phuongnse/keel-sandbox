@@ -8,4 +8,6 @@ def read_note(user: str, owner: str, number: int) -> str:
 
 def delete_note(user: str, owner: str, number: int) -> None:
     """Delete the note of `owner` with that number. Only the owner may delete a note."""
+    if user != owner:
+        raise PermissionError(f"{user} may not delete the note of {owner}")
     del NOTES[owner, number]
