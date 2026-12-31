@@ -6,6 +6,10 @@ from calc import add
 class CalcTests(unittest.TestCase):
     def test_add(self):
         self.assertEqual(add(2, 3), 5)
+        with self.assertRaises(TypeError):
+            add("1", "2")
+        with self.assertRaises(TypeError):
+            add(1, "2")
 
 
 if __name__ == "__main__":
